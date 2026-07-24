@@ -1,0 +1,30 @@
+{
+  "best_model": "Ridge (L2)",
+  "target": "dev_absorption_pct",
+  "test_r2": 0.155,
+  "test_rmse": 11.6147,
+  "features_numeric": [
+    "transparency_score",
+    "public_participation_score",
+    "internet_use_pct",
+    "rural_pop_pct"
+  ],
+  "feature_categorical": "fiscal_year",
+  "dummy_columns": [
+    "fy_2022/23",
+    "fy_2023/24"
+  ],
+  "fiscal_year_reference": "2021/22",
+  "sgd_best_params": {
+    "model__alpha": 0.1,
+    "model__eta0": 0.05,
+    "model__learning_rate": "invscaling",
+    "model__penalty": "elasticnet"
+  },
+  "trained_on": "model/data/kenya_governance_panel.csv (141 rows = 47 counties x 3 FY)",
+  "sources": {
+    "transparency/participation": "IBP Kenya, County Budget Transparency Survey 2023",
+    "ict_barriers": "KNBS, 2019 Kenya Population and Housing Census Vol. II & IV",
+    "target": "Office of the Controller of Budget, CBIRR FY 2021/22-2023/24"
+  }
+}

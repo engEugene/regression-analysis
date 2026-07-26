@@ -20,3 +20,8 @@ dev = [
     "nbformat>=5.10.4",
     "seaborn>=0.13.2",
 ]
+
+# Vercel: serve the FastAPI instance `app` from ./api/app/main.py as a single
+# function that receives ALL routes (instead of file-based routing under api/).
+[tool.vercel]
+entrypoint = "api.app.main:app"

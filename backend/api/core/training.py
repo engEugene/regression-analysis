@@ -8,6 +8,7 @@ prediction service hot-reloads it.
 """
 
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 
@@ -27,7 +28,20 @@ from api.schemas.prediction import CountyRecord
 RANDOM_STATE = 42
 
 
+class RetrainUnavailableError(RuntimeError):
+    """Retraining needs a writable filesystem (not available on serverless)."""
+
+
 def retrain(records: list[CountyRecord]) -> dict:
+    # Serverless deployments (e.g. Vercel) mount the code read-only, so the
+    # updated dataset/model could never be persisted — fail fast with a clear
+    # message instead of an OSError halfway through.
+    if not os.access(DATA_PATH.parent, os.W_OK):
+        raise RetrainUnavailableError(
+            "Retraining is disabled on this deployment: the serverless "
+            "filesystem is read-only. Run the API locally to retrain."
+        )
+
     meta = model_service.get_meta()
     features_num = meta["features_numeric"]
     target = meta["target"]

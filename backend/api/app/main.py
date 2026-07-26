@@ -74,7 +74,10 @@ def predict(request: PredictionRequest):
 @app.post("/retrain", response_model=RetrainResponse)
 def retrain_stream(request: RetrainRequest):
     """Retrain from new data STREAMED to the API as JSON records."""
-    return training.retrain(request.records)
+    try:
+        return training.retrain(request.records)
+    except training.RetrainUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
 
 
 @app.post("/retrain/upload", response_model=RetrainResponse)
@@ -94,4 +97,7 @@ async def retrain_upload(file: UploadFile):
         raise HTTPException(status_code=422, detail=f"Invalid CSV data: {exc}")
     if not records:
         raise HTTPException(status_code=400, detail="CSV contained no rows")
-    return training.retrain(records)
+    try:
+        return training.retrain(records)
+    except training.RetrainUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))

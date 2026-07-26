@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-// ignore: unused_element
-const String _lanApiUrl = 'http://192.168.1.64:8000';
-
+/// Base URL of the deployed FastAPI backend on Vercel.
+/// Override for local development with:
+///   flutter run --dart-define=API_URL=http://localhost:8000
 String get apiBaseUrl {
   const deployed = String.fromEnvironment('API_URL');
   if (deployed.isNotEmpty) return deployed;
-  return 'http://localhost:8000';
+  return 'https://regression-analysis-amber.vercel.app';
 }
 
 void main() {
@@ -128,9 +128,7 @@ class _PredictionPageState extends State<PredictionPage> {
     } catch (_) {
       setState(() => _errorMessage =
           'Cannot reach the API at $apiBaseUrl.\n'
-          'Is the server running? (uv run uvicorn api.app.main:app '
-          '--host 0.0.0.0 --port 8000)\n'
-          'On a USB-connected phone, also run: adb reverse tcp:8000 tcp:8000');
+          'Check your internet connection and try again.');
     } finally {
       setState(() => _loading = false);
     }
